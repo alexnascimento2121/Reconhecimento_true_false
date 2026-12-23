@@ -1,5 +1,7 @@
 # Análise de sinais comportamentais em vídeo
 
+**[English version below](#english)**
+
 Projeto de pesquisa sobre situações de engano. **Ele não detecta mentiras.** Não há evidência robusta de que
 rosto ou corpo revelem se uma pessoa está mentindo, e os resultados não devem ser usados para julgar ninguém.
 
@@ -84,3 +86,62 @@ Em outro vídeo, de 29 s, a invenção vinha em algum ponto depois dos 10 s. A c
 Classificadores (XGBoost e depois BiLSTM) só com bases autorizadas, como MU3D ou DOLOS, que exigem
 termo de uso. A divisão de treino e teste deve ser feita por participante.
 Vídeos de rosto são dados sensíveis pela LGPD: use apenas com consentimento ou licença.
+
+---
+
+## English
+
+Research project on behavioral signals in situations of deception. **It does not detect lies.** There is no robust
+evidence that the face or body reveals whether someone is lying, and the results must not be used to judge anyone.
+
+### What it does
+
+It reads a recorded video and measures, frame by frame:
+
+- blinks and gaze direction;
+- facial muscle movements (approximations of action units, from MediaPipe blendshapes);
+- head rotation and speed;
+- shoulder tilt, and hand speed when the hands are in the frame.
+
+Each signal is compared with the beginning of the same person's video (the baseline), so the video should start
+with the person talking about something neutral.
+
+### Usage
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python download_models.py
+python analyze.py C:\path\to\video.mp4 --baseline 10
+```
+
+Output goes to `outputs/<video name>/`: `signals.csv`, `summary.json`, `timeline.png` and `annotated.mp4`.
+
+Run the tests with `python -m unittest discover -s tests`.
+
+### Test results
+
+One person recorded four stories, two true (T) and two invented (I), in the order T, I, I, T.
+**No signal reliably separated the true stories from the invented ones.**
+
+| Signal | T (1) | T (4) | I (2) | I (3) | Separated? |
+|---|---|---|---|---|---|
+| Lip press | 0.037 | 0.048 | 0.032 | 0.032 | barely |
+| Horizontal gaze | 0.018 | 0.018 | 0.009 | 0.016 | very barely |
+| Head turned sideways | 1.12° | 1.39° | 1.40° | 1.41° | very barely |
+| Blinks per minute | 26 | 21 | 26 | 18 | no |
+| Head speed | 6.2 °/s | 6.0 °/s | 6.3 °/s | 4.9 °/s | no |
+| Brow lowering | 0.25 | 0.35 | 0.29 | 0.33 | no |
+
+With two stories of each kind, any signal has a 1 in 3 chance of separating the groups by luck. Across the 11 signals
+compared, about 4 would be expected by chance alone; 3 appeared.
+
+Limits: one person, few videos, and the posture changed between recordings. The results do not apply to other people.
+
+### Contributing
+
+Ideas, issues and pull requests are welcome. Please do not upload videos of people to this repository: faces are
+sensitive data. Use recordings only with consent or a license.
+
+Released under the [MIT License](LICENSE).
