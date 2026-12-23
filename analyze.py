@@ -35,6 +35,9 @@ COMPARED = {
     'hand_speed': 0.2,     # larguras de ombro por segundo
 }
 POSE_POINTS = {'left_shoulder': 11, 'right_shoulder': 12, 'left_wrist': 15, 'right_wrist': 16}
+# Certeza mínima do modelo. Com as mãos fora do quadro ele "adivinha" o punho sobre o braço com até 0,85;
+# nos vídeos de teste, punhos realmente visíveis ficaram em 0,94 ou mais.
+MIN_VISIBILITY = {'left_shoulder': 0.5, 'right_shoulder': 0.5, 'left_wrist': 0.9, 'right_wrist': 0.9}
 
 
 def landmarkers():
@@ -83,7 +86,7 @@ def extract(video_path):
                 for name, index in POSE_POINTS.items():
                     point = points[index]
                     inside = 0 <= point.x <= 1 and 0 <= point.y <= 1
-                    if inside and point.visibility > 0.5:  # ignora pontos fora do quadro
+                    if inside and point.visibility > MIN_VISIBILITY[name]:  # ignora pontos incertos
                         row[name] = (point.x * width, point.y * height)
             rows.append(row)
             boxes.append(box)
