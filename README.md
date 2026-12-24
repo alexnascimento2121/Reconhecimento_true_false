@@ -78,15 +78,17 @@ Dez histórias foram contadas em português e dez em inglês, com 5 V e 5 I em c
 | Português | 0,049 | 0,069 | 0,36 |
 | Inglês | 0,037 | 0,036 | 0,98 |
 | Os dois, comparando só dentro do idioma | | | 0,37 |
+| Só as 12 histórias não lidas (5 V e 7 I) | 0,049 | 0,063 | 0,49 |
 
 Essa análise foi feita depois de ver os primeiros resultados. Dentro de um idioma, só a velocidade da cabeça em inglês
 teve p abaixo de 0,05 (0,008), mas em português a diferença foi no sentido contrário. Em 28 comparações, uma ou duas
 assim são esperadas por acaso.
 
 Já entre os idiomas, 8 dos 14 sinais tiveram p abaixo de 0,05. Em português houve mais piscadas (26 contra 18 por
-minuto) e lábios mais apertados (0,059 contra 0,036). Em inglês, o olhar ficou desviado para um lado (-0,21 contra
--0,02), e a pessoa confirmou que estava lendo o texto. Por isso não dá para separar o efeito do idioma do efeito da
-leitura. Comparar vídeos gravados em condições diferentes pode criar um falso "sinal".
+minuto) e lábios mais apertados (0,059 contra 0,036). Em 8 dos 10 vídeos em inglês, o olhar ficou desviado
+para um lado (média de -0,26, contra -0,02 em português), e a pessoa confirmou que lia o texto neles. Nos outros dois,
+que não foram lidos, o olhar ficou no centro (-0,01). Com só dois vídeos em inglês sem leitura, não dá para separar o
+efeito do idioma do efeito da leitura. Comparar vídeos gravados em condições diferentes pode criar um falso "sinal".
 
 ### Quatro histórias (V, I, I, V)
 
@@ -117,7 +119,7 @@ Em outro vídeo, de 29 s, a invenção vinha em algum ponto depois dos 10 s. A c
   - separadas por idioma, são só 5 de cada tipo, pouco para ver diferenças pequenas;
   - a ordem real de gravação não foi confirmada;
   - os punhos quase não foram detectados em três vídeos inventados, o que enfraquece o dado das mãos;
-  - em inglês, as histórias foram lidas: esses vídeos medem leitura, não uma história contada livremente;
+  - oito histórias em inglês (5 V e 3 I) foram lidas: esses vídeos medem leitura, não uma história contada;
   - eram histórias preparadas, o que é diferente de mentir para alguém;
   - um efeito pequeno pode existir e não aparecer com 20 vídeos.
 
@@ -189,15 +191,17 @@ Ten stories were told in Portuguese and ten in English, with 5 T and 5 I in each
 | Portuguese | 0.049 | 0.069 | 0.36 |
 | English | 0.037 | 0.036 | 0.98 |
 | Both, comparing only within each language | | | 0.37 |
+| Only the 12 stories that were not read (5 T and 7 I) | 0.049 | 0.063 | 0.49 |
 
 This analysis was done after seeing the first results. Within a language, only head speed in English had p below 0.05
 (0.008), but in Portuguese the difference went the other way. In 28 comparisons, one or two like that are expected by
 chance.
 
 Between languages, however, 8 of the 14 signals had p below 0.05. In Portuguese there were more blinks (26 versus 18
-per minute) and more lip press (0.059 versus 0.036). In English the gaze was shifted to one side (-0.21 versus -0.02),
-and the person confirmed they were reading the text. So the effect of the language cannot be told apart from the effect
-of reading. Comparing videos recorded under different conditions can create a false "signal".
+per minute) and more lip press (0.059 versus 0.036). In 8 of the 10 English videos the gaze was shifted to one side
+(mean of -0.26, versus -0.02 in Portuguese), and the person confirmed they were reading the text in them. In the other
+two, which were not read, the gaze stayed centered (-0.01). With only two English videos without reading, the effect of
+the language cannot be told apart from the effect of reading. Comparing videos recorded under different conditions can create a false "signal".
 
 #### Four stories (T, I, I, T)
 
@@ -221,7 +225,7 @@ compared, about 4 would be expected by chance alone; 3 appeared.
   - split by language, there are only 5 of each kind, too few to see small differences;
   - the actual recording order was not confirmed;
   - the wrists were barely detected in three invented videos, which weakens the hand data;
-  - in English, the stories were read: those videos measure reading, not freely told stories;
+  - eight English stories (5 T and 3 I) were read: those videos measure reading, not told stories;
   - the stories were prepared, which is different from lying to someone;
   - a small effect could exist and not show up in 20 videos.
 
