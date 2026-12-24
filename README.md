@@ -47,11 +47,46 @@ histórias eram verdadeiras (V) e quais eram inventadas (I).
 
 ### Qualidade das medições
 
-- O rosto foi detectado em 100% dos quadros nos cinco vídeos.
-- As 64 piscadas contadas foram conferidas nas imagens: em todas, os olhos aparecem fechados ou quase fechados.
+- O rosto foi detectado em 100% dos quadros nos 25 vídeos.
+- Piscadas: nos cinco primeiros vídeos, as 64 contadas foram conferidas nas imagens; nos 20 seguintes, uma amostra
+  de 62 das 227. Os olhos aparecem fechados ou quase fechados.
 - As mãos são medidas quando aparecem. Fora do quadro, o modelo "adivinhava" um punho sobre o braço, com até 85%
   de certeza. Por isso o programa agora exige 90% para os punhos; os visíveis ficaram em 94% ou mais.
   Mãos em movimento rápido ainda não foram testadas.
+
+### Vinte histórias (10 V e 10 I)
+
+Teste da hipótese levantada com as quatro histórias abaixo: lábios menos apertados nas inventadas.
+**A hipótese não se confirmou.** O sinal principal e os cortes (4 s iniciais e 3 s finais) foram definidos antes de
+ver os números. O valor p vem de um teste de permutação exato, bilateral, com a média de cada vídeo.
+
+| Sinal | Média V | Média I | p | Separação (AUC) |
+|---|---|---|---|---|
+| **Lábios apertados** (hipótese) | 0,043 | 0,053 | 0,43 | 0,52 |
+| Velocidade das mãos (larguras de ombro/s) | 0,22 | 0,30 | 0,11 | 0,33 |
+| Sobrancelhas abaixadas | 0,33 | 0,29 | 0,17 | 0,64 |
+| Piscadas por minuto | 23,6 | 20,7 | 0,29 | 0,61 |
+| Movimento da cabeça | 8,1 °/s | 8,7 °/s | 0,59 | 0,54 |
+
+Na AUC, 0,5 equivale a cara ou coroa; 0 ou 1 seria separação perfeita. Foram comparados 14 sinais, e nenhum teve p
+abaixo de 0,10. A média maior de lábios apertados nas inventadas vem quase toda de dois vídeos (0,131 e 0,088).
+
+Dez histórias foram contadas em português e dez em inglês, com 5 V e 5 I em cada idioma. Lábios apertados:
+
+| Idioma | Média V | Média I | p |
+|---|---|---|---|
+| Português | 0,049 | 0,069 | 0,36 |
+| Inglês | 0,037 | 0,036 | 0,98 |
+| Os dois, comparando só dentro do idioma | | | 0,37 |
+
+Essa análise foi feita depois de ver os primeiros resultados. Dentro de um idioma, só a velocidade da cabeça em inglês
+teve p abaixo de 0,05 (0,008), mas em português a diferença foi no sentido contrário. Em 28 comparações, uma ou duas
+assim são esperadas por acaso.
+
+Já entre os idiomas, 8 dos 14 sinais tiveram p abaixo de 0,05. Em português houve mais piscadas (26 contra 18 por
+minuto) e lábios mais apertados (0,059 contra 0,036). Em inglês, o olhar ficou desviado para um lado (-0,21 contra
+-0,02), e a pessoa confirmou que estava lendo o texto. Por isso não dá para separar o efeito do idioma do efeito da
+leitura. Comparar vídeos gravados em condições diferentes pode criar um falso "sinal".
 
 ### Quatro histórias (V, I, I, V)
 
@@ -77,9 +112,14 @@ Em outro vídeo, de 29 s, a invenção vinha em algum ponto depois dos 10 s. A c
 ### Limites
 
 - Uma pessoa e poucos vídeos: os resultados não valem para outras pessoas.
-- A postura mudou entre as gravações: as mãos ficaram juntas só nas histórias 3 e 4.
-- Lábios um pouco menos apertados nas histórias inventadas é só uma hipótese. Para testá-la, seriam necessárias
-  pelo menos 10 histórias de cada tipo, em ordem sorteada e na mesma postura.
+- Nas quatro histórias, a postura mudou: as mãos ficaram juntas só nas histórias 3 e 4.
+- Nas vinte histórias:
+  - separadas por idioma, são só 5 de cada tipo, pouco para ver diferenças pequenas;
+  - a ordem real de gravação não foi confirmada;
+  - os punhos quase não foram detectados em três vídeos inventados, o que enfraquece o dado das mãos;
+  - em inglês, as histórias foram lidas: esses vídeos medem leitura, não uma história contada livremente;
+  - eram histórias preparadas, o que é diferente de mentir para alguém;
+  - um efeito pequeno pode existir e não aparecer com 20 vídeos.
 
 ## Próximas etapas
 
@@ -122,8 +162,44 @@ Run the tests with `python -m unittest discover -s tests`.
 
 ### Test results
 
-One person recorded four stories, two true (T) and two invented (I), in the order T, I, I, T.
+All recordings are of one person, who said which stories were true (T) and which were invented (I).
 **No signal reliably separated the true stories from the invented ones.**
+
+#### Twenty stories (10 T and 10 I)
+
+This tested the hypothesis raised by the four stories below: less lip press in invented stories.
+**The hypothesis was not confirmed.** The main signal and the trimming (first 4 s and last 3 s) were set before looking
+at the numbers. The p-value comes from an exact two-sided permutation test on the mean of each video.
+
+| Signal | Mean T | Mean I | p | Separation (AUC) |
+|---|---|---|---|---|
+| **Lip press** (hypothesis) | 0.043 | 0.053 | 0.43 | 0.52 |
+| Hand speed (shoulder widths/s) | 0.22 | 0.30 | 0.11 | 0.33 |
+| Brow lowering | 0.33 | 0.29 | 0.17 | 0.64 |
+| Blinks per minute | 23.6 | 20.7 | 0.29 | 0.61 |
+| Head speed | 8.1 °/s | 8.7 °/s | 0.59 | 0.54 |
+
+An AUC of 0.5 is a coin flip; 0 or 1 would be perfect separation. Out of 14 signals compared, none had p below 0.10.
+The higher lip press mean in the invented stories comes almost entirely from two videos (0.131 and 0.088).
+
+Ten stories were told in Portuguese and ten in English, with 5 T and 5 I in each language. Lip press:
+
+| Language | Mean T | Mean I | p |
+|---|---|---|---|
+| Portuguese | 0.049 | 0.069 | 0.36 |
+| English | 0.037 | 0.036 | 0.98 |
+| Both, comparing only within each language | | | 0.37 |
+
+This analysis was done after seeing the first results. Within a language, only head speed in English had p below 0.05
+(0.008), but in Portuguese the difference went the other way. In 28 comparisons, one or two like that are expected by
+chance.
+
+Between languages, however, 8 of the 14 signals had p below 0.05. In Portuguese there were more blinks (26 versus 18
+per minute) and more lip press (0.059 versus 0.036). In English the gaze was shifted to one side (-0.21 versus -0.02),
+and the person confirmed they were reading the text. So the effect of the language cannot be told apart from the effect
+of reading. Comparing videos recorded under different conditions can create a false "signal".
+
+#### Four stories (T, I, I, T)
 
 | Signal | T (1) | T (4) | I (2) | I (3) | Separated? |
 |---|---|---|---|---|---|
@@ -137,7 +213,17 @@ One person recorded four stories, two true (T) and two invented (I), in the orde
 With two stories of each kind, any signal has a 1 in 3 chance of separating the groups by luck. Across the 11 signals
 compared, about 4 would be expected by chance alone; 3 appeared.
 
-Limits: one person, few videos, and the posture changed between recordings. The results do not apply to other people.
+#### Limits
+
+- One person and few videos: the results do not apply to other people.
+- In the four stories, the posture changed between recordings.
+- In the twenty stories:
+  - split by language, there are only 5 of each kind, too few to see small differences;
+  - the actual recording order was not confirmed;
+  - the wrists were barely detected in three invented videos, which weakens the hand data;
+  - in English, the stories were read: those videos measure reading, not freely told stories;
+  - the stories were prepared, which is different from lying to someone;
+  - a small effect could exist and not show up in 20 videos.
 
 ### Contributing
 
